@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-beige: #FDFBF7;
+  --color-coffee-brown: #1A120B;
+  --color-gold-accent: #D4AF37;
+  --color-rich-black: #0F0F0F;
+  --color-muted-brown: #3C2A21;
+  --color-clay: #E5E5E5;
+  
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+}
+
+:root {
+  --warm-beige: #FDFBF7;
+  --coffee-brown: #1A120B;
+  --gold-accent: #D4AF37;
+  --rich-black: #0F0F0F;
+  --muted-brown: #3C2A21;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--warm-beige);
+  color: var(--rich-black);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif), serif;
+  font-weight: 700;
+  color: var(--coffee-brown);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Base Layout */
+section {
+  position: relative;
+  width: 100%;
+  padding: 120px 5%;
+}
+
+.container-custom {
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Premium Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.text-reveal {
+  overflow: hidden;
+  display: inline-block;
+}
+
+.premium-button {
+  position: relative;
+  padding: 1.2rem 2.5rem;
+  background: var(--coffee-brown);
+  color: var(--warm-beige);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.premium-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gold-accent);
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.premium-button:hover::before {
+  left: 0;
+}
+
+.premium-button:hover {
+  color: var(--rich-black);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--warm-beige);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--coffee-brown);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-accent);
+}
+
+/* Lenis Smooth Scroll */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
