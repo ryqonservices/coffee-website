@@ -14,7 +14,8 @@ const products = [
     price: "₹499",
     image: "/image/WhatsApp Image 2026-03-30 at 11.12.09 PM.jpeg",
     roast: "Dark",
-    badge: "Best Seller"
+    badge: "Best Seller",
+    origin: "Brazil"
   },
   {
     id: "slow-sunday",
@@ -24,7 +25,8 @@ const products = [
     price: "₹399",
     image: "/image/WhatsApp Image 2026-03-30 at 11.12.09 PM (1).jpeg",
     roast: "Medium",
-    badge: "Trending"
+    badge: "Trending",
+    origin: "Ethiopia"
   },
   {
     id: "midnight-dark",
@@ -34,33 +36,41 @@ const products = [
     price: "₹599",
     image: "/image/WhatsApp Image 2026-03-30 at 11.12.11 PM.jpeg",
     roast: "Dark",
-    badge: "Limited Release"
+    badge: "Limited Release",
+    origin: "Colombia"
   }
 ]
 
 const FeaturedProducts = () => {
   return (
-    <section className="bg-[#FDFBF7] py-16 md:py-32 overflow-hidden border-t border-coffee-brown/5">
+    <section className="bg-obsidian py-20 md:py-32 overflow-hidden border-t border-gold-accent/5">
       <div className="container-custom px-6">
-        <div className="flex flex-col gap-24">
-          <div className="flex flex-col md:flex-row justify-between items-end gap-16 border-b border-coffee-brown/10 pb-16">
-            <div className="flex flex-col gap-6 max-w-2xl">
-              <motion.span 
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                className="text-gold-accent font-bold tracking-[0.4em] uppercase text-xs"
-              >
-                  Selection
-              </motion.span>
-              <h2 className="text-7xl md:text-9xl font-serif italic text-coffee-brown">Signature Roasts.</h2>
+        <div className="flex flex-col gap-20 md:gap-28">
+
+          {/* Section Header */}
+          <div className="flex flex-col md:flex-row justify-between items-end gap-10 pb-12 border-b border-gold-accent/10">
+            <div className="flex flex-col gap-6">
+              <div className="flex items-center gap-5">
+                <div className="gold-line" />
+                <span className="section-label">Selection</span>
+              </div>
+              <h2 className="text-5xl md:text-7xl font-serif italic text-warm-beige leading-none">
+                Signature Roasts.
+              </h2>
             </div>
-            
-            <Link href="/shop" className="group flex items-center gap-4 text-xs font-bold tracking-[0.2em] uppercase border-b border-coffee-brown/20 pb-2 hover:border-gold-accent transition-colors duration-500 mb-4">
-                Explore All <ArrowRight size={14} className="group-hover:translate-x-2 transition-transform duration-500" />
+
+            <Link href="/shop" className="group flex items-center gap-3 mb-2">
+              <span className="text-[10px] font-semibold tracking-[0.35em] uppercase text-warm-beige/40 group-hover:text-gold-accent transition-colors duration-500">
+                Explore All
+              </span>
+              <div className="w-8 h-8 rounded-full border border-warm-beige/10 flex items-center justify-center group-hover:border-gold-accent group-hover:bg-gold-accent transition-all duration-500">
+                <ArrowRight size={12} className="text-warm-beige/40 group-hover:text-rich-black transition-colors duration-500 group-hover:translate-x-0.5" />
+              </div>
             </Link>
           </div>
-          
-          <div className="flex flex-col gap-32 md:gap-48">
+
+          {/* Product Items */}
+          <div className="flex flex-col gap-24 md:gap-40">
             {products.map((product, i) => (
               <ProductItem key={product.id} product={product} index={i} />
             ))}
@@ -79,70 +89,86 @@ const ProductItem = ({ product, index }: { product: any, index: number }) => {
     offset: ["start end", "end start"]
   })
 
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "-15%"])
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"])
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"])
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"])
 
   return (
-    <div 
+    <div
       ref={ref}
-      className={`grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-24 items-center max-w-5xl mx-auto`}
+      className={`grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-20 items-center`}
     >
-      {/* Image Area */}
+      {/* Image */}
       <div className={`md:col-span-6 relative ${isEven ? 'md:order-1' : 'md:order-2'}`}>
-        <Link href={`/product/${product.id}`} className="block overflow-hidden shadow-2xl relative rounded-[40px] group bg-warm-beige/50 border border-coffee-brown/5">
-           {/* D2C Badge */}
-           <motion.div 
-             initial={{ opacity: 0, x: -20 }}
-             whileInView={{ opacity: 1, x: 0 }}
-             className="absolute top-8 left-8 z-30 bg-gold-accent px-4 py-2 font-bold text-[9px] uppercase tracking-widest text-[#FDFBF7] shadow-xl rounded-full"
-           >
-             {product.badge}
-           </motion.div>
+        <Link
+          href={`/product/${product.id}`}
+          className="block overflow-hidden relative rounded-3xl group gold-border bg-coffee-brown/30"
+        >
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="absolute top-7 left-7 z-20"
+          >
+            <span className="section-label bg-gold-accent text-rich-black px-4 py-2 rounded-full font-bold tracking-widest">
+              {product.badge}
+            </span>
+          </motion.div>
 
-           <motion.div 
-             style={{ y: imgY }}
-             className="aspect-[4/5] w-full"
-           >
-              <img 
-                src={product.image} 
-                alt={product.name} 
-                className="w-full h-full object-cover transition-all duration-1000 ease-out group-hover:scale-105" 
-              />
-           </motion.div>
-           <div className="absolute inset-0 bg-rich-black/5 group-hover:bg-transparent transition-colors duration-[1.5s]" />
+          {/* Origin tag */}
+          <div className="absolute top-7 right-7 z-20">
+            <span className="section-label bg-obsidian/70 backdrop-blur-md text-warm-beige/70 px-4 py-2 rounded-full border border-gold-accent/15">
+              {product.origin}
+            </span>
+          </div>
+
+          <motion.div style={{ y: imgY }} className="aspect-[4/5] w-full">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105 brightness-80 group-hover:brightness-90"
+            />
+          </motion.div>
+
+          {/* Overlay gradient */}
+          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/50 via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity duration-1000" />
         </Link>
-        <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-gold-accent/10 -z-10 rounded-full blur-2xl" />
+
+        {/* Ambient glow */}
+        <div className={`absolute -bottom-12 ${isEven ? '-right-12' : '-left-12'} w-48 h-48 rounded-full blur-[80px] bg-gold-accent/8 -z-10`} />
       </div>
 
-      {/* Content Area */}
-      <div className={`md:col-span-6 flex flex-col gap-8 ${isEven ? 'md:order-2' : 'md:order-1'} ${!isEven ? 'md:items-end md:text-right' : ''}`}>
-        <motion.div
-           style={{ y }}
-           className="flex flex-col gap-8"
-        >
-            <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-4 text-gold-accent font-bold text-[10px] tracking-widest uppercase">
-                    <span>{product.roast} Roast</span>
-                    <div className="w-8 h-[1px] bg-gold-accent/30" />
-                    <span>Origin Verified</span>
-                </div>
-                <h3 className="text-5xl md:text-7xl font-serif italic text-coffee-brown leading-none">{product.name}</h3>
-                <p className="text-gold-accent text-xl font-serif italic tracking-wide">{product.tagline}</p>
-            </div>
-            
-            <p className="text-coffee-brown/60 text-lg leading-relaxed max-w-sm italic font-medium">
-                {product.description}
-            </p>
+      {/* Content */}
+      <div className={`md:col-span-6 flex flex-col gap-8 ${isEven ? 'md:order-2' : 'md:order-1 md:items-end md:text-right'}`}>
+        <motion.div style={{ y }} className="flex flex-col gap-8">
 
-            <div className="flex items-center gap-10">
-                <span className="text-4xl font-serif italic text-coffee-brown">{product.price}</span>
-                <Link 
-                  href={`/product/${product.id}`}
-                  className="bg-coffee-brown text-warm-beige px-8 py-4 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-gold-accent transition-colors duration-500 shadow-xl"
-                >
-                  Purchase Ritual
-                </Link>
-            </div>
+          {/* Meta tags */}
+          <div className={`flex items-center gap-4 ${!isEven ? 'md:justify-end' : ''}`}>
+            <span className="section-label opacity-60">{product.roast} Roast</span>
+            <div className="w-5 h-[1px] bg-gold-accent/30" />
+            <span className="section-label opacity-60">Origin Verified</span>
+          </div>
+
+          {/* Product name */}
+          <div className="flex flex-col gap-2">
+            <h3 className="text-5xl md:text-6xl font-serif italic text-warm-beige leading-none">
+              {product.name}
+            </h3>
+            <p className="text-gold-accent/80 text-lg font-serif italic">{product.tagline}</p>
+          </div>
+
+          {/* Description */}
+          <p className="text-warm-beige/40 text-base leading-relaxed max-w-sm font-light">
+            {product.description}
+          </p>
+
+          {/* Price + CTA */}
+          <div className={`flex items-center gap-8 pt-2 ${!isEven ? 'md:justify-end' : ''}`}>
+            <span className="text-4xl font-serif italic text-warm-beige">{product.price}</span>
+            <Link href={`/product/${product.id}`} className="premium-button">
+              Purchase Ritual
+            </Link>
+          </div>
         </motion.div>
       </div>
     </div>

@@ -17,7 +17,7 @@ const FinalCTA = () => {
           className="flex flex-col gap-6"
         >
           <span className="text-gold-accent font-bold tracking-[0.8em] uppercase text-[10px]">The Invitation</span>
-          <h2 className="text-7xl md:text-[10rem] font-serif italic text-warm-beige leading-none tracking-tighter">Your Ritual. <br /> Awaits.</h2>
+          <h2 className="text-5xl md:text-[7rem] font-serif italic text-warm-beige leading-none tracking-tighter">Your Ritual. <br /> Awaits.</h2>
         </motion.div>
         
         <motion.div
